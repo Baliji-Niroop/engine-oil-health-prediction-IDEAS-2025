@@ -1,128 +1,71 @@
-# 🚗 Engine Oil Health Prediction
+# Engine Oil Health Classification
 
-### IDEAS Internship – Autumn 2025 | Indian Statistical Institute (ISI), Kolkata
+A four-member student project from the IDEAS-TIH Autumn Internship 2025, ISI Kolkata, guided by Sandip Bhattacharyya.
 
-A machine learning and deep learning–based system designed to **predict engine oil degradation and health status** using sensor-derived automotive parameters such as engine RPM, oil temperature, pressure, and degradation indicators.
+We compared machine-learning models that sort engine sensor readings into rule-based oil-health categories, and used SHAP to explain the predictions.
 
-This project was developed as part of the **IDEAS Internship Program – Autumn 2025** at the **Indian Statistical Institute (ISI), Kolkata**, under the mentorship of **Dr. Sandip Bhattacharyya**.
+> **Important:** The labels come from fixed rules, not laboratory oil tests. The scores show how well the models reproduce those rules. They do not show how well the models predict real oil condition.
 
----
+## Data
 
-# 🎯 Problem Statement
+- **Samples:** 19,535
+- **Source:** TODO: add the original source and link, and state whether the data is measured or simulated
+- **Inputs:** engine RPM, lubrication oil pressure, fuel pressure, coolant pressure, lubrication oil temperature, thermal degradation proxy, engine condition
 
-Engine oil plays a critical role in maintaining engine efficiency, lubrication, and thermal stability. Conventional oil replacement strategies rely on **fixed time or mileage intervals**, which may lead to:
+### How the labels were made
 
-* 🔸 **Premature oil replacement** → unnecessary maintenance cost
-* 🔸 **Delayed oil replacement** → increased engine wear and damage risk
+Rules are applied from top to bottom, and the first match sets the label.
 
-This project introduces a **data-driven predictive maintenance approach** that classifies engine oil health using real-time sensor parameters, enabling **intelligent and optimized maintenance decisions**.
+| Label | Meaning | Rule | Samples |
+|---|---|---|---:|
+| 1 | Overheated oil | Oil temperature > 90 °C | 1 |
+| 2 | Low oil pressure | Oil pressure < 2.0 | 1,262 |
+| 3 | High degradation index | Thermal degradation proxy > 1.05 | 4,784 |
+| 4 | Fuel pressure stress | Fuel pressure > 18 | 32 |
+| 0 | Normal | No rule matched | 13,456 |
 
----
+## Models
 
-# 👥 Project Team
+Logistic Regression, Decision Tree, Random Forest, KNN, SVM, XGBoost, a stacking ensemble and a Keras neural network.
 
-* **Baliji Niroop**
-* **Sanjeev Manvith Vellala**
-* **Kottu Shyam Sailesh**
-* **Vamsi Raghav Tallapaka**
+## Results
 
----
+| Model | Test accuracy | Cross-validation accuracy |
+|---|---:|---:|
+| Logistic Regression | 1.0000 | 0.9999 |
+| Decision Tree | 1.0000 | 1.0000 |
+| Random Forest | 1.0000 | 1.0000 |
+| SVM | 1.0000 | 0.9999 |
+| KNN | 1.0000 | 0.9999 |
 
-# 🧠 Methods & Models
+**These near-perfect scores are caused by label leakage.** The readings used to create the labels are also model inputs, so the models can relearn the rules. Always predicting "Normal" would already score about 69%.
 
-## Machine Learning Models
+The internship report lists different scores from an earlier version of the work. The same limitation applies to them.
 
-The following models were trained and evaluated for engine oil health classification:
+## Limitations
 
-* Logistic Regression
-* Decision Tree
-* Random Forest
-* K-Nearest Neighbors (KNN)
-* Support Vector Machine (SVM)
-* Gradient Boosting
-* XGBoost
-* Stacking Ensemble Model
+- No label was checked against measured oil condition.
+- The thresholds are project assumptions, not manufacturer limits.
+- The "Overheated oil" class has one sample, so it cannot be evaluated.
+- SHAP shows what drives the model's output. It does not prove what causes oil to degrade.
+- This project must not be used to decide when to change engine oil.
 
-## Deep Learning Model
+## Next steps
 
-* **Keras Sequential Neural Network**
+1. Get data with measured oil condition, such as viscosity, oxidation or wear metals.
+2. Train on those measurements instead of rule-based labels.
+3. Test on engines that were not used in training.
+4. Compare every model with the simple rules above.
 
----
+## Team
 
-# ⚙️ Data Preprocessing & Techniques
+- **Baliji Niroop:** domain research, technical interpretation, report preparation
+- **Kottu Shyam Sailesh:** feature engineering, model evaluation, visual analytics
+- **Tallapaka Vamsi Raghav:** data preprocessing, model implementation, optimisation
+- **Vellala Sanjeev Manvith:** data validation, documentation, standards
 
-The pipeline includes several preprocessing and modeling techniques to improve performance and robustness:
+Roles are from the internship report. Later changes are in the commit history.
 
-* Missing value handling
-* Feature scaling using **StandardScaler**
-* Handling class imbalance using **SMOTE**
-* **5-Fold Cross Validation** for model reliability
-* **SHAP (SHapley Additive exPlanations)** for model interpretability and explainability
+## License
 
----
-
-# 📊 Model Evaluation
-
-Multiple evaluation metrics were used to ensure model performance and reliability:
-
-* Accuracy
-* F1 Score
-* ROC-AUC Score
-* Cross-Validation Accuracy
-* Confusion Matrix
-* ROC Curve
-
-A **multi-model comparison framework** was implemented to ensure transparency and reproducibility of results.
-
----
-
-# 📂 Repository Structure
-
-```
-Data/            → Raw and processed datasets
-Notebook/        → Exploratory analysis, modeling, SHAP analysis
-Models/          → Saved trained models
-Results/         → Model evaluation plots and visualizations
-Reports/         → Internship report and presentation slides
-
-evaluation_report.py
-model_comparison.py
-```
-
----
-
-# 🚘 Automotive Significance
-
-From an **automobile engineering perspective**, this system can support:
-
-* Predictive maintenance strategies
-* Intelligent oil change scheduling
-* Reduced engine wear and friction losses
-* Improved fuel efficiency and engine longevity
-* Potential integration with **ECU-based diagnostic systems**
-
-### Future Extension
-
-* Real-time **IoT-based oil health monitoring system**
-* Integration with vehicle onboard diagnostics (OBD)
-* Edge-based predictive maintenance systems for smart vehicles
-
----
-
-# 🔗 Project Repository
-
-GitHub Repository:
-
-https://github.com/sanjeevmanvithvellala/engine-oil-health-prediction-IDEAS-2025
-
----
-
-# 🔒 Intellectual Property & License
-
-This work was developed during the **IDEAS Internship 2025 at the Indian Statistical Institute (ISI), Kolkata**, under the supervision of **Dr. Sandip Bhattacharyya**.
-
-All materials in this repository are protected under **Intellectual Property Rights (IPR)**.
-
-Unauthorized reuse or redistribution without proper citation or permission is prohibited.
-
-© 2025 The Authors. Released under the **MIT License** (see `LICENSE` file).
+MIT. See the license file in this repository.
